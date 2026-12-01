@@ -1,0 +1,11 @@
+{
+    "name": "@pandaqi/pq-bamboo",
+    "bundle": "pq-bamboo.global.js",
+    "static": [
+        ["src/sass", "sass"],
+        ["src/hugo", "hugo"]
+    ],
+    "css": [
+        ["src/sass/pq-bamboo.scss", "styles.css"]
+    ]
+}

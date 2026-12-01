@@ -58,7 +58,15 @@ To add anything to the log, use `say SOMETHING`.
 
 To declare a variable, use `now VAR means VALUE`
 
-To change an existing numeric variable, use `change VAR by VALUE`
+Because people write this differently, there are a few alternatives that do exactly the same thing:
+
+* `put VALUE into VAR`
+* `set VAR to VALUE`
+* `make VAR VALUE`
+
+To change an existing variable, use `change VAR by VALUE` (or the alias `update VAR by VALUE`). This also works for strings (it glues the new value to the end).
+
+To remove a variable, use `delete VAR`.
 
 Variables can contain alphanumeric characters and underscores. They cannot start with a number.
 
@@ -93,13 +101,15 @@ These are the alternative for both _arrays_ and _dictionaries_. They're not thei
 
 To declare a new bag, use `bag NAME holds`. Then type every element on a new indented line after it.
 
+If you want an empty bag, leave out `holds`: `bag NAME`.
+
 By default, they'll get indices (starting from `0`). You can also name any of them with `NAME means VAL` (similar syntax to variables).
 
 ```
 bag games holds
     "Mario"
     "Pacman"
-    myFavorite as "Rollercoaster Tycoon"
+    myFavorite means "Rollercoaster Tycoon"
 ```
 
 To get properties of a bag, Bamboo simply uses the possessive form of English grammar: `'s`.
@@ -121,17 +131,18 @@ To add or remove, use
 Again, Bamboo brings it back to the basics. You get a `repeat` statement: the indented code block after it will be infinitely repeated. 
 
 * Call `stop` when needed, to stop looping
-* Use `skip` to immediately move to the next loop iteration.
+* Use `skip` to immediately move to the next loop iteration. `skip 3` jumps ahead three iterations.
 
 There are some shorthands, though.
 
 * `repeat X times`: repeats the loop the given number of times
+* `repeat A to B`: loops once for every whole number from `A` to `B` (including both)
 * `search NUMBERED BAG`: loops over all elements inside a bag (with only numbered keys)
 
 The language automatically provides two things inside a loop:
 
 * `bamboo iterator` is the current iterator ( = number of loop iterations already done)
-* `bamboo value` is the current value (if iterating over a bag)
+* `bamboo value` is the current value (the element from a bag, or the number itself in a `repeat A to B` loop)
 
 ## Machines
 
@@ -151,6 +162,7 @@ Machine names follow the same rules as variable names.
 Parameters are supplied in written form, combined with `and`: `param1 and param2 and param3 ...`
 
 * To return from a function, call `output`. The last expression will be the return value.
+* Want to return something specific? Write `output VALUE`.
 * The keyword `unplug` is an alternative and also immediately stops execution of the machine.
 
 This is a general rule in Bamboo. Every expression evaluates to something, and the last value of a block is always returned.

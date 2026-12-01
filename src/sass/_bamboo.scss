@@ -152,6 +152,7 @@ $colorscheme: (
         position: absolute;
         top: 0.5em;
         right: 0.5em;
+        z-index: 20000; // above the textarea, which is z-indexed 10000
 
         .bamboo-config-btn {
             width: 32px;
@@ -198,6 +199,15 @@ $colorscheme: (
 
         .bamboo-final-result {
             opacity: 0.5;
+        }
+
+        // `say` colors each piece of the output by its type. These are the darker counterparts of the
+        // syntax palette, because log feedback sits on a light green background.
+        .value {
+            &.string { color: #063f4a; }
+            &.number { color: #4a2c00; }
+            &.bool { color: #3a0050; }
+            &.bag { color: #003a2a; }
         }
 
         div { 

@@ -1,6 +1,21 @@
 ## PQ Bamboo
 
-Bamboo was made to introduce people to programming. It has a limited set of features and terrible performance (if you want to do anything serious with it).
+## Install
+
+```bash
+bun add @pandaqi/pq-bamboo
+```
+
+```js
+import "@pandaqi/pq-bamboo/auto"; // initializes every .pq-bamboo block on the page
+import { Lexer, Parser } from "@pandaqi/pq-bamboo"; // or use the language directly
+```
+
+The standalone IIFE at `dist/pq-bamboo.global.js` is for a plain `<script>` tag and exposes
+`globalThis.PQ_BAMBOO`. The `worker` entry (`@pandaqi/pq-bamboo/worker`) is the parser half to load
+in a Web Worker.
+
+Bamboo was made to introduce people to programming. It has a limited set of features and is built to run tutorial-sized programs, not serious ones.
 
 The language aims to read like simple English at all times.
 
@@ -26,7 +41,7 @@ The parser is, therefore, **three things in one**:
 * **An executer**
 * **A syntax highlighter**
 
-All of that on the spot. That's why its performance will tank if you write even moderately long code.
+All of that on the spot, on every keystroke. It used to be slow enough to feel that; a few hundred lines now parse in a few milliseconds, which is plenty for teaching material.
 
 This project has two parts:
 
@@ -41,34 +56,40 @@ How to add this framework to your own website / teaching tool?
 
 ### Load files
 
-**Load the CSS** at `dist/styles.css`. You can edit it to create your own styling rules or highlighting theme.
-
-**Load the JS files.** 
-
-* One is a _web worker_ (`dist/pqBamboo-parser.js`).
-* The other has all nodes and functionality (`dist/lib-pqBamboo.min.js`).
-
-Both can be located anywhere, but you need to tell them where the other is.
-
-* Within the Web Worker, set the path to the other JS file at the top (`importScripts` function). 
-* After loading the main library, set your path to the web worker with ...
-
-```
-PQ_BAMBOO.config.webWorkerUrl = "your/path/towards/it.js"
+```js
+import "@pandaqi/pq-bamboo/auto"; // finds and initializes every .pq-bamboo block on the page
 ```
 
-The Hugo shortcode is **optional**. You can use it to get started more quickly, if you happen to be using the Hugo website generator.
+### Styles
+
+`dist/styles.css` is the complete stylesheet: link it and the code blocks look right.
+
+```html
+<link rel="stylesheet" href="node_modules/@pandaqi/pq-bamboo/dist/styles.css">
+```
+
+If you use sass, `dist/sass/_bamboo.scss` is the same stylesheet as a partial you can compile into
+your own bundle. It carries its own colours, so it needs nothing from your theme.
+
+The Web Worker entry is `@pandaqi/pq-bamboo/worker`. Build it with your bundler and point the library
+at the result through `window.PQ_BAMBOO_WORKER_URL` (read by `Config.getWorkerURL()`), or set
+`Config.workerURL` to your own path.
+
+A plain `<script>` tag also works: `dist/pq-bamboo.global.js` sets `globalThis.PQ_BAMBOO`.
+
+The Hugo shortcode in `dist/hugo/_shortcodes` is **optional**: it is just a faster way to get started if you use
+the Hugo website generator.
 
 ### Create code blocks
 
 Any element with the class `pq-bamboo` is converted to a code block automatically. 
 
-All code blocks on a page are saved in a global variable `BAMBOO` (an array). 
+All code blocks on a page are collected in `PQ_BAMBOO.codeBlocks` (an array). 
 
 You can also create code blocks manually instead with this snippet:
 
 ```
-const newBlock = new PQ_BAMBOO.CodeBlock({ parent: someParentNode });
+const newBlock = new PQ_BAMBOO.CodeBlock(someNode);
 ```
 
 Once created, you have an empty textarea in which to type. On change, it parses the result, highlights it, _and_ executes to give you the result.
@@ -77,7 +98,7 @@ Once created, you have an empty textarea in which to type. On change, it parses 
 
 Of course, you can also put the TypeScript source directly into your project and only import what you need.
 
-And you can use `sass/_bamboo.scss`, modify it, and compile it yourself.
+And you can use `dist/sass/_bamboo.scss`, modify it, and compile it yourself.
 
 ## Documentation
 
